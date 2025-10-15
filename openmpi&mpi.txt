@@ -1,0 +1,120 @@
+sudo apt-get install libomp-dev
+sudo apt install g++
+gedit great.cpp
+g++ -fopenmp great.cpp -o great.out
+./great.out
+
+//code
+#include<stdio.h>
+#include<omp.h>
+#include<iostream>
+using namespace std;
+int main(){
+int sum=0;
+#pragma omp parallel for reduction(+:sum)
+for(int i=0; i<100 ;i++)
+{ sum+=1;
+}
+printf("%d",sum);
+}
+
+#include <iostream>
+#include <string>
+#include <omp.h>
+using namespace std;
+
+int main() {
+    string text;
+    cout << "Enter a sentence: ";
+    getline(cin, text);
+
+    int count = 0;
+    int n = text.length();
+
+    // Parallel loop to count spaces
+    #pragma omp parallel for reduction(+:count)
+    for (int i = 0; i < n; i++) {
+        if (text[i] == ' ' && text[i + 1] != ' ' && text[i + 1] != '\0')
+            count++;
+    }
+
+    // Word count = spaces + 1 (if not empty)
+    int words = 0;
+    if (n > 0 && text[0] != ' ')
+        words = count + 1;
+
+    cout << "Total number of words: " << words << endl;
+    return 0;
+}
+
+#include <iostream>
+#include <omp.h>
+using namespace std;
+
+int main() {
+    int numbers[3];
+    cout << "Enter three numbers: ";
+    cin >> numbers[0] >> numbers[1] >> numbers[2];
+
+    int greatest = numbers[0];
+
+    // Parallel for with reduction to find the maximum
+    #pragma omp parallel for reduction(max:greatest)
+    for (int i = 0; i < 3; i++) {
+        if (numbers[i] > greatest)
+            greatest = numbers[i];
+    }
+
+    cout << "Greatest number is: " << greatest << endl;
+    return 0;
+}
+
+#include <mpi.h>
+#include <iostream>
+
+int main(int argc, char** argv) {
+    MPI_Init(&argc, &argv); // Initialize MPI
+
+    int rank, size;
+    MPI_Comm_rank(MPI_COMM_WORLD, &rank); // Process ID
+    MPI_Comm_size(MPI_COMM_WORLD, &size); // Total number of processes
+
+    std::cout << "Hello from process " << rank << " out of " << size << std::endl;
+
+    MPI_Finalize(); // Finalize MPI
+    return 0;
+}
+
+
+//mpi 
+sudo apt update
+sudo apt upgrade
+sudo apt install openmpi-bin openmpi-common libopenmpi-dev
+mpicc --version
+mpic++ --version
+mpirun --version
+
+hello.cpp
+#include <mpi.h>
+#include <iostream>
+
+int main(int argc, char** argv) {
+    MPI_Init(&argc, &argv);
+
+    int rank, size;
+    MPI_Comm_rank(MPI_COMM_WORLD, &rank);
+    MPI_Comm_size(MPI_COMM_WORLD, &size);
+
+    std::cout << "Hello from process " << rank << " out of " << size << std::endl;
+
+    MPI_Finalize();
+    return 0;
+}
+
+mpic++ hello.cpp -o hello
+mpirun -np 4 ./hello (4 parallel process)
+
+
+
+
+ 
